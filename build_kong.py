@@ -1,4 +1,3 @@
-$kongCode = @'
 import json, urllib.request, subprocess
 
 urls = [
@@ -73,10 +72,3 @@ kong_cfg = (
 with open("kong/kong.yml", "w", encoding="utf-8") as f:
     f.write(kong_cfg)
 print(f"kong.yml generado con {len(secrets_blocks)} claves RSA")
-'@
-
-[System.IO.File]::WriteAllText("C:\VidaSalud\kong\build_kong.py", $kongCode)
-git -C C:\VidaSalud\kong status -s
-git -C C:\VidaSalud\kong add build_kong.py
-git -C C:\VidaSalud\kong commit -m "fix(kong): agregar preserve_host y llaves RSA de consumers"
-git -C C:\VidaSalud\kong push
